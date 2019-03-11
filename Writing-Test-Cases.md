@@ -1,5 +1,3 @@
-sandshrew ensures verification by testing equivalence between individual functions/primitives, rather than whole programs (see [Ramos, et Al., 2015](https://www.usenix.org/system/files/conference/usenixsecurity15/sec15-paper-ramos.pdf)).
-
 Writing a test case is fairly flexible (no APIs), but should adhere to the follow C-pseudocode format:
 
 ```c
