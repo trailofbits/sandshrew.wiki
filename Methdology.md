@@ -1,3 +1,3 @@
-sandshrew is a prototype of a concolic unit testing tool for cryptographic primitives, and can be used to test for correctness and verification.
+__sandshrew__ is a prototype of a concolic unit testing tool for cryptographic primitives. It tests for correctness and verification by checking equivalence between individual functions/primitives, rather than whole programs (see [Ramos, et Al., 2015](https://www.usenix.org/system/files/conference/usenixsecurity15/sec15-paper-ramos.pdf)). In addition, sandshrew also performs _function concretization_, where we can concretely execute crypto without a SE engine (hence, _concolic_ execution).
 
-sandshrew performs concolic execution under cryptographic assumptions of the __Dolev-Yao model__.
+By doing so, sandshrew now operates under assumptions from the __Dolev Yao__ model.
