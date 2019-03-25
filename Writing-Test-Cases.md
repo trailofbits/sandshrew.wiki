@@ -37,8 +37,8 @@ int main(int argc, char *argv[])
     SANDSHREW_my_encrypt(out2, symbolic_input, 32, /* other args */);
 
     /* test for equivalence using strcmp
-     * NOTE: implementation must use *_cmp and abort for proper Manticore hooking and
-     * instrumentation
+     * NOTE: implementation must use *_cmp and abort for
+     * proper Manticore hooking and instrumentation
      */
     if (strcmp(out1, out2) != 0)
         abort();
