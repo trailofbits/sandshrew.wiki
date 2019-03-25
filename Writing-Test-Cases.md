@@ -1,25 +1,27 @@
-Writing a test case is fairly flexible (no APIs), but should adhere to the follow C-pseudocode format:
+Writing a test case is fairly flexible (no APIs), but should adhere to the follow C-pseudocode format seen below. Read the annotated comments to better understand the design choice.
 
 ```c
 #include <my_lib.h>
 #include <benchmark_lib.h>
 
 /* sandshrew will parse out wrapper functions prepended with SANDSHREW_*,
- * and concretely execute them during SE runtime. Wrapper functions must:
+ * and concretely execute them during SE runtime. Wrapper functions must also:
  *
- *  1. Pass input and fixed len through arg1 and arg2 respectively
- *  2. Pass return value (sandshrew needs to reason with RAX)
+ *  1. Pass output and input through arg1 and arg2 respectively
+ *  2. Return `void`.
  */
 
-u8 SANDSHREW_benchmark_encrypt(in, len) {
-    u8 out; 
+void SANDSHREW_benchmark_encrypt(out, in, len, ...) {
     benchmark_encrypt(in, len, out);
-    return out;
 }
 
+/* Differing libraries will use calling conventions for their primitives, based on design choices made by
+ * devs. As long as a wrapper function exists for a primitive being tested, sandshrew will be able to reason 
+ * parameters through a uniform convention (`out`, `in`, and other args).
+ */
 
-u8 SANDSHREW_my_encrypt(in, len) {
-    return my_encrypt(in, len);
+void SANDSHREW_my_encrypt(out, in, len) {
+     my_encrypt(out, len);
 }
 
 
@@ -29,13 +31,13 @@ int main(int argc, char *argv[])
     symbolic_input = argv[1];
 
     /* get result from a benchmark primitive (ideally should be verified) */
-    out1 = SANDSHREW_benchmark_encrypt(symbolic_input, 32, /* other args */);
+    SANDSHREW_benchmark_encrypt(out1, symbolic_input, 32, /* other args */);
     
     /* get result from the primitive being tested */
-    out2 = SANDSHREW_my_encrypt(symbolic_input, 32, /* other args */);
+    SANDSHREW_my_encrypt(out2, symbolic_input, 32, /* other args */);
 
-    /* test for equivalence using strcmp (or strcmp ifunc). 
-     * NOTE: implementation must use strcmp and abort for proper Manticore hooking and
+    /* test for equivalence using strcmp
+     * NOTE: implementation must use *_cmp and abort for proper Manticore hooking and
      * instrumentation
      */
     if (strcmp(out1, out2) != 0)
